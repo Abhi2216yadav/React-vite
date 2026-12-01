@@ -1,33 +1,31 @@
 import { useState } from "react";
-import "./components/EV.css";
+import "./EV.css";
+
 
 export const LiftState = () => {
-    return (
-        <>
-        <InputComponent />
-        <DisplayComponent />
-        </>
-    );
-};
-
-const InputComponent = () => {
-
     const [inputValue, setInputValue] = useState("");
+
     return (
         <>
-        <input>
-            type = "text"
-            placeholder = "Enter your name"
-            value = {inputValue}
-        </input>
+            <InputComponent inputValue={inputValue} onInputChange={setInputValue} />
+            <DisplayComponent inputValue={inputValue} />
         </>
     );
 };
 
-const DisplayComponent = () {
+const InputComponent = ({ inputValue, onInputChange }) => {
     return (
-        <>
-            <p>The current input value is : </p>;
-        </>
+        <input
+            type="text"
+            placeholder="Enter your name"
+            value={inputValue}
+            onChange={(event) => onInputChange(event.target.value)}
+        />
+    );
+};
+
+const DisplayComponent = ({ inputValue }) => {
+    return (
+        <p>The current input value is: {inputValue}</p>
     );
 };
